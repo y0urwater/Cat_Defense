@@ -1,0 +1,560 @@
+fileFormatVersion: 2
+guid: 4bcafd5e9651c9747a37db3d671c2b80
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8397656245106772325
+    second: currency_StatIcon_0
+  - first:
+      213: -9079550900105691966
+    second: currency_StatIcon_1
+  - first:
+      213: -655981678834559730
+    second: currency_StatIcon_2
+  - first:
+      213: -2826362083680354707
+    second: currency_StatIcon_3
+  - first:
+      213: -2741350390916962519
+    second: currency_StatIcon_4
+  - first:
+      213: 3104890492341710720
+    second: currency_StatIcon_5
+  - first:
+      213: -350450505898363613
+    second: currency_StatIcon_6
+  - first:
+      213: 4769653854754441816
+    second: currency_StatIcon_7
+  - first:
+      213: 4958081046692255775
+    second: currency_StatIcon_8
+  - first:
+      213: 8903199164883793789
+    second: currency_StatIcon_9
+  - first:
+      213: -2014283892200238241
+    second: currency_StatIcon_10
+  - first:
+      213: -5175681750446577456
+    second: currency_StatIcon_11
+  - first:
+      213: -1864692810222502489
+    second: currency_StatIcon_12
+  - first:
+      213: -122587433506778052
+    second: currency_StatIcon_13
+  - first:
+      213: 8617298773983787540
+    second: currency_StatIcon_14
+  - first:
+      213: 1628690472435448404
+    second: currency_StatIcon_15
+  - first:
+      213: -2126233143601741902
+    second: currency_StatIcon_16
+  - first:
+      213: -3349462419196218808
+    second: currency_StatIcon_17
+  - first:
+      213: -5635210607127368121
+    second: currency_StatIcon_18
+  - first:
+      213: -2286123650053307602
+    second: currency_StatIcon_19
+  - first:
+      213: 9014094562047973776
+    second: currency_StatIcon_20
+  - first:
+      213: -2586452463401450482
+    second: currency_StatIcon_21
+  - first:
+      213: 8070032765194857469
+    second: currency_StatIcon_22
+  - first:
+      213: 620025349863368985
+    second: currency_StatIcon_23
+  - first:
+      213: 2634587109357966932
+    second: currency_StatIcon_24
+  - first:
+      213: 8143947238746085359
+    second: currency_StatIcon_25
+  - first:
+      213: -7432170980098970259
+    second: currency_StatIcon_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: currency_StatIcon_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 1810
+        width: 485
+        height: 504
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96f1944328857b80800000000000000
+      internalID: -8397656245106772325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_1
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 1844
+        width: 489
+        height: 439
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cc3f17df84fef180800000000000000
+      internalID: -9079550900105691966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_2
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 1837
+        width: 422
+        height: 451
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e05d6ed732c75e6f0800000000000000
+      internalID: -655981678834559730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_3
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1202
+        width: 449
+        height: 477
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e799bd8aeb6c8d0800000000000000
+      internalID: -2826362083680354707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_5
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 1198
+        width: 481
+        height: 483
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08fe38ec379c61b20800000000000000
+      internalID: 3104890492341710720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_6
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 1184
+        width: 501
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32572942f13f22bf0800000000000000
+      internalID: -350450505898363613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_8
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 685
+        width: 374
+        height: 390
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1850b36174aec440800000000000000
+      internalID: 4958081046692255775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_9
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 696
+        width: 404
+        height: 370
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d77f37328748e8b70800000000000000
+      internalID: 8903199164883793789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_10
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 680
+        width: 414
+        height: 394
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f531d90e873db04e0800000000000000
+      internalID: -2014283892200238241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_13
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 682
+        width: 388
+        height: 388
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c34d6e3f06b7c4ef0800000000000000
+      internalID: -122587433506778052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_18
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 127
+        width: 359
+        height: 393
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ee8a73fc5bbc1b0800000000000000
+      internalID: -5635210607127368121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_20
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 138
+        width: 373
+        height: 372
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09956a6de3f781d70800000000000000
+      internalID: 9014094562047973776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_21
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 121
+        width: 386
+        height: 387
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e04c58a20331b1cd0800000000000000
+      internalID: -2586452463401450482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: currency_StatIcon_22
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 139
+        width: 410
+        height: 382
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfbe3370b048eff60800000000000000
+      internalID: 8070032765194857469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a3ef46f1ec183004c85949dcdabbada8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":2.0},"gridSpriteSize":{"x":2400.0,"y":896.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      currency_StatIcon_0: -8397656245106772325
+      currency_StatIcon_1: -9079550900105691966
+      currency_StatIcon_10: -2014283892200238241
+      currency_StatIcon_11: -5175681750446577456
+      currency_StatIcon_12: -1864692810222502489
+      currency_StatIcon_13: -122587433506778052
+      currency_StatIcon_14: 8617298773983787540
+      currency_StatIcon_15: 1628690472435448404
+      currency_StatIcon_16: -2126233143601741902
+      currency_StatIcon_17: -3349462419196218808
+      currency_StatIcon_18: -5635210607127368121
+      currency_StatIcon_19: -2286123650053307602
+      currency_StatIcon_2: -655981678834559730
+      currency_StatIcon_20: 9014094562047973776
+      currency_StatIcon_21: -2586452463401450482
+      currency_StatIcon_22: 8070032765194857469
+      currency_StatIcon_23: 620025349863368985
+      currency_StatIcon_3: -2826362083680354707
+      currency_StatIcon_4: -2741350390916962519
+      currency_StatIcon_5: 3104890492341710720
+      currency_StatIcon_6: -350450505898363613
+      currency_StatIcon_7: 4769653854754441816
+      currency_StatIcon_8: 4958081046692255775
+      currency_StatIcon_9: 8903199164883793789
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

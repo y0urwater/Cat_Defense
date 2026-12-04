@@ -1,0 +1,431 @@
+fileFormatVersion: 2
+guid: bd86f282753086b43ae93662938aa9f3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5063939020524618693
+    second: Button_Popup_HUDBG1_0
+  - first:
+      213: 4174206485930863326
+    second: Button_Popup_HUDBG1_1
+  - first:
+      213: 602096147850291147
+    second: Button_Popup_HUDBG1_2
+  - first:
+      213: 6874244692141330517
+    second: Button_Popup_HUDBG1_3
+  - first:
+      213: 4193888921075219770
+    second: Button_Popup_HUDBG1_4
+  - first:
+      213: -2970268027449237172
+    second: Button_Popup_HUDBG1_5
+  - first:
+      213: -255369127007065258
+    second: Button_Popup_HUDBG1_6
+  - first:
+      213: -1934436825041898859
+    second: Button_Popup_HUDBG1_7
+  - first:
+      213: 875443281852547290
+    second: Button_Popup_HUDBG1_8
+  - first:
+      213: 2554812967607851934
+    second: Button_Popup_HUDBG1_9
+  - first:
+      213: -2793526543148569659
+    second: Button_Popup_HUDBG1_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Button_Popup_HUDBG1_0
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 939
+        width: 440
+        height: 442
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3cf36d6a4649b9b0800000000000000
+      internalID: -5063939020524618693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Button_Popup_HUDBG1_1
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 939
+        width: 440
+        height: 442
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eda6a0ddea2cde930800000000000000
+      internalID: 4174206485930863326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Button_Popup_HUDBG1_2
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 487
+        width: 807
+        height: 896
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc76f35a1431b5800800000000000000
+      internalID: 602096147850291147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Button_Popup_HUDBG1_3
+      rect:
+        serializedVersion: 2
+        x: 1982
+        y: 946
+        width: 671
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 550d23e4029366f50800000000000000
+      internalID: 6874244692141330517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Button_Popup_HUDBG1_4
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 469
+        width: 440
+        height: 420
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d7228e0cfa33a30800000000000000
+      internalID: 4193888921075219770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Button_Popup_HUDBG1_5
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 469
+        width: 440
+        height: 420
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c41203857fc77c6d0800000000000000
+      internalID: -2970268027449237172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Button_Popup_HUDBG1_6
+      rect:
+        serializedVersion: 2
+        x: 1983
+        y: 471
+        width: 670
+        height: 442
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65b642ac12fb47cf0800000000000000
+      internalID: -255369127007065258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Button_Popup_HUDBG1_7
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 126
+        width: 625
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59271fae4ff7725e0800000000000000
+      internalID: -1934436825041898859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Button_Popup_HUDBG1_8
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 126
+        width: 626
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0c2dbc603362c00800000000000000
+      internalID: 875443281852547290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Button_Popup_HUDBG1_9
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 126
+        width: 627
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9bd3d9abd4847320800000000000000
+      internalID: 2554812967607851934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Button_Popup_HUDBG1_10
+      rect:
+        serializedVersion: 2
+        x: 2038
+        y: 126
+        width: 625
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb2105e8666b39d0800000000000000
+      internalID: -2793526543148569659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Button_Popup_HUDBG1_0: -5063939020524618693
+      Button_Popup_HUDBG1_1: 4174206485930863326
+      Button_Popup_HUDBG1_10: -2793526543148569659
+      Button_Popup_HUDBG1_2: 602096147850291147
+      Button_Popup_HUDBG1_3: 6874244692141330517
+      Button_Popup_HUDBG1_4: 4193888921075219770
+      Button_Popup_HUDBG1_5: -2970268027449237172
+      Button_Popup_HUDBG1_6: -255369127007065258
+      Button_Popup_HUDBG1_7: -1934436825041898859
+      Button_Popup_HUDBG1_8: 875443281852547290
+      Button_Popup_HUDBG1_9: 2554812967607851934
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

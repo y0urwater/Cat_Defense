@@ -1,0 +1,32 @@
+{
+    "enemies": [
+      {
+        "enemyId": "Slime",
+        "baseHp": 50.0,
+        "moveSpeed": 2.2,
+        "baseGoldReward": 10.0,
+        "isBoss": false
+      },
+      {
+        "enemyId": "KingSlime",
+        "baseHp": 800.0,
+        "moveSpeed": 1.6,
+        "baseGoldReward": 150.0,
+        "isBoss": true
+      },
+      {
+        "enemyId": "Goblin",
+        "baseHp": 120.0,
+        "moveSpeed": 2.6,
+        "baseGoldReward": 25.0,
+        "isBoss": false
+      },
+      {
+        "enemyId": "GoblinChief",
+        "baseHp": 1500.0,
+        "moveSpeed": 1.8,
+        "baseGoldReward": 400.0,
+        "isBoss": true
+      }
+    ]
+  }

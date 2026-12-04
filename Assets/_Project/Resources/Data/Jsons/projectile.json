@@ -1,0 +1,40 @@
+{
+    "projectiles": [
+      {
+        "attackType": "Single",
+        "speed": 13.0,
+        "colorHex": "#FFFFFF",
+        "scale": 0.2
+      },
+      {
+        "attackType": "Rapid",
+        "speed": 16.0,
+        "colorHex": "#00FFFF",
+        "scale": 0.16
+      },
+      {
+        "attackType": "Cannon",
+        "speed": 10.0,
+        "colorHex": "#FF8000",
+        "scale": 0.35
+      },
+      {
+        "attackType": "Sniper",
+        "speed": 26.0,
+        "colorHex": "#FF2A2A",
+        "scale": 0.24
+      },
+      {
+        "attackType": "Thief",
+        "speed": 13.0,
+        "colorHex": "#FFD700",
+        "scale": 0.2
+      },
+      {
+        "attackType": "Executioner",
+        "speed": 14.0,
+        "colorHex": "#B333FF",
+        "scale": 0.22
+      }
+    ]
+  }

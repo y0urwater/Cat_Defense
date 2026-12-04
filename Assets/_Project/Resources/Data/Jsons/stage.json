@@ -1,0 +1,10 @@
+{
+    "stageRules": [
+      { "minStage": 1, "maxStage": 10, "normalEnemyId": "Slime", "bossEnemyId": "KingSlime" },
+      { "minStage": 11, "maxStage": 20, "normalEnemyId": "Goblin", "bossEnemyId": "GoblinChief" }
+    ],
+    "defaultScaling": {
+      "hpMultiplierPerStage": 1.25,
+      "goldMultiplierPerStage": 1.18
+    }
+  }

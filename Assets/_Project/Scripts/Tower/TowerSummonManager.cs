@@ -5,7 +5,8 @@ using UnityEngine;
  
 public class TowerSummonManager : MonoBehaviour
 {
-     
+    public const int SummonDiamondCost = 100;
+
     public static TowerSummonManager Instance { get; private set; }
 
      
@@ -43,7 +44,7 @@ public class TowerSummonManager : MonoBehaviour
         if (GameDataManager.Instance == null || !GameDataManager.Instance.TryGetRandomTower(TowerGrade.D, out TowerDataDto towerData))
             return;
 
-        if (CurrencyManager.Instance == null || !CurrencyManager.Instance.SpendDiamond(100))
+        if (CurrencyManager.Instance == null || !CurrencyManager.Instance.SpendDiamond(SummonDiamondCost))
         {
             UICanvas.ShowNotice("재화가 부족합니다");
             return;

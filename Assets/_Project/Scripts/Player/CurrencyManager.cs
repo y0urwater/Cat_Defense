@@ -34,12 +34,12 @@ public class CurrencyManager : MonoBehaviour
     public int Diamond => diamond;
 
      
-    public Action OnGoldChanged;
+    public Action<int> OnGoldChanged;
 
      
-    public Action OnRebootPointChanged;
+    public Action<int> OnRebootPointChanged;
 
-    public Action OnDiamondChanged;
+    public Action<int> OnDiamondChanged;
 
      
 
@@ -72,7 +72,7 @@ public class CurrencyManager : MonoBehaviour
             ? PlayerStatManager.Instance.TotalGoldIncomeMultiplier
             : 1f;
         gold += Mathf.Max(1, Mathf.RoundToInt(amount * incomeMultiplier));
-        OnGoldChanged?.Invoke();
+        OnGoldChanged?.Invoke(amount);
     }
 
      
@@ -83,7 +83,7 @@ public class CurrencyManager : MonoBehaviour
 
         long sum = (long)gold + amount;
         gold = sum > int.MaxValue ? int.MaxValue : (int)sum;
-        OnGoldChanged?.Invoke();
+        OnGoldChanged?.Invoke(amount);
     }
 
      
@@ -93,7 +93,7 @@ public class CurrencyManager : MonoBehaviour
             return false;
 
         gold -= amount;
-        OnGoldChanged?.Invoke();
+        OnGoldChanged?.Invoke(-amount);
         return true;
     }
 
@@ -105,7 +105,7 @@ public class CurrencyManager : MonoBehaviour
             return;
 
         diamond += amount;
-        OnDiamondChanged?.Invoke();
+        OnDiamondChanged?.Invoke(amount);
     }
 
     public bool SpendDiamond(int amount)
@@ -114,7 +114,7 @@ public class CurrencyManager : MonoBehaviour
             return false;
 
         diamond -= amount;
-        OnDiamondChanged?.Invoke();
+        OnDiamondChanged?.Invoke(-amount);
         return true;
     }
 
@@ -125,7 +125,7 @@ public class CurrencyManager : MonoBehaviour
             return;
 
         rebootPoint += amount;
-        OnRebootPointChanged?.Invoke();
+        OnRebootPointChanged?.Invoke(amount);
     }
 
      
@@ -135,7 +135,7 @@ public class CurrencyManager : MonoBehaviour
             return false;
 
         rebootPoint -= amount;
-        OnRebootPointChanged?.Invoke();
+        OnRebootPointChanged?.Invoke(-amount);
         return true;
     }
 
@@ -145,16 +145,16 @@ public class CurrencyManager : MonoBehaviour
         gold = Mathf.Max(0, savedGold);
         diamond = Mathf.Max(0, savedDiamond);
         rebootPoint = Mathf.Max(0, savedRebootPoint);
-        OnGoldChanged?.Invoke();
-        OnDiamondChanged?.Invoke();
-        OnRebootPointChanged?.Invoke();
+        OnGoldChanged?.Invoke(0);
+        OnDiamondChanged?.Invoke(0);
+        OnRebootPointChanged?.Invoke(0);
     }
 
      
     public void ResetForReboot(int earnedRebootPoints)
     {
         gold = 0;
-        OnGoldChanged?.Invoke();
+        OnGoldChanged?.Invoke(0);
         AddRebootPoint(earnedRebootPoints);
     }
 }

@@ -61,18 +61,18 @@ public class PopupMessagePool : MonoBehaviour
     }
 
      
-    public void Show(string message, Color color, Vector3 position)
+    public void Show(string message, Color color, Vector3 position, bool isUpper = true, bool randomVertical = true)
     {
-        Show(message, color, position, randomHorizontal: true, horizontalOffset: 0f);
+        Show(message, color, position, randomHorizontal: true, horizontalOffset: 0f, isUpper: isUpper, randomVertical: randomVertical);
     }
 
      
-    public void Show(string message, Color color, Vector3 position, float horizontalOffset)
+    public void Show(string message, Color color, Vector3 position, float horizontalOffset, bool isUpper = true, bool randomVertical = true)
     {
-        Show(message, color, position, randomHorizontal: false, horizontalOffset);
+        Show(message, color, position, randomHorizontal: false, horizontalOffset: horizontalOffset, isUpper: isUpper, randomVertical: randomVertical);
     }
 
-    private void Show(string message, Color color, Vector3 position, bool randomHorizontal, float horizontalOffset)
+    private void Show(string message, Color color, Vector3 position, bool randomHorizontal, float horizontalOffset, bool isUpper = true, bool randomVertical = true)
     {
         if (_pool == null || string.IsNullOrEmpty(message))
             return;
@@ -80,9 +80,9 @@ public class PopupMessagePool : MonoBehaviour
         PopupMessage popup = _pool.Get();
         popup.OnFinished += HandleFinished;
         if (randomHorizontal)
-            popup.Play(message, color, position);
+            popup.Play(message, color, position, randomVertical: randomVertical, isUpper: isUpper);
         else
-            popup.Play(message, color, position, horizontalOffset);
+            popup.Play(message, color, position, horizontalOffset, randomVertical: randomVertical, isUpper: isUpper);
     }
 
     private void HandleFinished(PopupMessage popup)

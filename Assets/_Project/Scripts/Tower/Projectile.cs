@@ -133,9 +133,9 @@ public class Projectile : MonoBehaviour
         Color textColor = _spec.IsCritical ? Color.red : Color.white;
         string damageText = Mathf.RoundToInt(damage).ToString();
         if (enemy.CurrentHp <= 0f)
-            PopupMessagePool.Instance?.Show(damageText, textColor, hitPosition, -PopupMessage.KillSideOffset);
+            PopupMessagePool.Instance?.Show(damageText, textColor, hitPosition, -PopupMessage.KillSideOffset, true);
         else
-            PopupMessagePool.Instance?.Show(damageText, textColor, hitPosition);
+            PopupMessagePool.Instance?.Show(damageText, textColor, hitPosition, true);
     }
 
      

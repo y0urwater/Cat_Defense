@@ -116,10 +116,7 @@ public class Enemy : MonoBehaviour
     }
 
     private void MoveAlongTrack()
-    {
-         
-         
-         
+    {    
         if (_trackPath != null)
         {
             Vector3 targetPosition = _trackPath.GetWaypointPosition(_targetWaypointIndex);
@@ -144,7 +141,7 @@ public class Enemy : MonoBehaviour
                 CurrencyManager.Instance.AddGold(gold);
 
             if (gold > 0)
-                PopupMessagePool.Instance?.Show($"+{gold}G", new Color(1f, 0.85f, 0.2f), transform.position, PopupMessage.KillSideOffset);
+                PopupMessagePool.Instance?.Show($"+{gold}G", new Color(1f, 0.85f, 0.2f), transform.position, PopupMessage.KillSideOffset, true);
 
             OnDied?.Invoke(this);
             return;

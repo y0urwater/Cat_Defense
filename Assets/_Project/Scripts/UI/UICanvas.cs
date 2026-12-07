@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
@@ -36,6 +38,7 @@ public class UICanvas : MonoBehaviour
     [SerializeField] private Button btnRebootPopUp;
     [SerializeField] private Button btnRebootClose;
     [SerializeField] private Button btnStageChallenge;
+    [SerializeField] private Button btnSummon;
 
     [Header("Upgrade")]
     [SerializeField] private Button btnAttackPowerUpgrade;
@@ -77,8 +80,15 @@ public class UICanvas : MonoBehaviour
     private const float LoadingFadeSeconds = 0.2f;
     private const float NoticeSeconds = 2f;
     private const int RebootUnlockStage = 5;
+    private const float CurrencyGainScale = 0.2f;
+    private const float CurrencyGainDuration = 0.12f;
+    private const int CurrencyGainCycles = 2;
+    private const float ButtonPulseScale = 0.05f;
+    private const float ButtonPulseDuration = 0.09f;
 
     private static UICanvas _instance;
+
+    private readonly Dictionary<Transform, Vector3> _currencyTextBaseScales = new Dictionary<Transform, Vector3>();
 
     private WaveSpawner _waveSpawner;
     private bool _isFadingLoadingScreen;
@@ -110,13 +120,17 @@ public class UICanvas : MonoBehaviour
         AddButton(btnRebootAttackSpeedUpgrade, UpgradePermanentAttackSpeed);
         AddButton(btnRebootGoldGainUpgrade, UpgradePermanentGoldIncome);
         AddButton(btnRebootCriticalUpgrade, UpgradePermanentCritical);
+        AddButton(btnSummon, PlaySummonButtonPulse);
         AddButton(btnIdleClose, CloseIdlePopup);
 
         if (CurrencyManager.Instance != null)
         {
             CurrencyManager.Instance.OnGoldChanged += RefreshGold;
+            CurrencyManager.Instance.OnGoldChanged += RefreshGoldUpgradeButtons;
             CurrencyManager.Instance.OnDiamondChanged += RefreshDiamond;
+            CurrencyManager.Instance.OnDiamondChanged += RefreshSummonButton;
             CurrencyManager.Instance.OnRebootPointChanged += RefreshRebootPoint;
+            CurrencyManager.Instance.OnRebootPointChanged += RefreshRebootUpgradeButtons;
         }
 
         if (PlayerStatManager.Instance != null)
@@ -164,6 +178,9 @@ public class UICanvas : MonoBehaviour
         RefreshGold();
         RefreshDiamond();
         RefreshRebootPoint();
+        RefreshGoldUpgradeButtons();
+        RefreshSummonButton();
+        RefreshRebootUpgradeButtons();
         RefreshUpgradeButtons();
         RefreshStageFromManager();
         RefreshEnemyCount(_waveSpawner != null ? _waveSpawner.ActiveEnemyCount : 0);
@@ -190,13 +207,17 @@ public class UICanvas : MonoBehaviour
         RemoveButton(btnRebootAttackSpeedUpgrade, UpgradePermanentAttackSpeed);
         RemoveButton(btnRebootGoldGainUpgrade, UpgradePermanentGoldIncome);
         RemoveButton(btnRebootCriticalUpgrade, UpgradePermanentCritical);
+        RemoveButton(btnSummon, PlaySummonButtonPulse);
         RemoveButton(btnIdleClose, CloseIdlePopup);
 
         if (CurrencyManager.Instance != null)
         {
             CurrencyManager.Instance.OnGoldChanged -= RefreshGold;
+            CurrencyManager.Instance.OnGoldChanged -= RefreshGoldUpgradeButtons;
             CurrencyManager.Instance.OnDiamondChanged -= RefreshDiamond;
+            CurrencyManager.Instance.OnDiamondChanged -= RefreshSummonButton;
             CurrencyManager.Instance.OnRebootPointChanged -= RefreshRebootPoint;
+            CurrencyManager.Instance.OnRebootPointChanged -= RefreshRebootUpgradeButtons;
         }
 
         if (PlayerStatManager.Instance != null)
@@ -312,6 +333,7 @@ public class UICanvas : MonoBehaviour
      
     private void ToggleInventory()
     {
+        PlayScalePulse(btnInventory);
         if (inventoryPanel != null)
             inventoryPanel.SetActive(!inventoryPanel.activeSelf);
     }
@@ -332,6 +354,7 @@ public class UICanvas : MonoBehaviour
      
     private void ToggleRebootPanel()
     {
+        PlayScalePulse(btnRebootPopUp);
         if (rebootPanel != null)
             rebootPanel.SetActive(!rebootPanel.activeSelf);
     }
@@ -364,42 +387,55 @@ public class UICanvas : MonoBehaviour
 
     private void UpgradeAttackPower()
     {
+        PlayScalePulse(btnAttackPowerUpgrade);
         TryUpgrade(stats => stats.TryUpgradeAttackPower());
     }
 
     private void UpgradeAttackSpeed()
     {
+        PlayScalePulse(btnAttackSpeedUpgrade);
         TryUpgrade(stats => stats.TryUpgradeAttackSpeed());
     }
 
     private void UpgradeGoldIncome()
     {
+        PlayScalePulse(btnGoldGainUpgrade);
         TryUpgrade(stats => stats.TryUpgradeGoldIncome());
     }
 
     private void UpgradeCritical()
     {
+        PlayScalePulse(btnCriticalDamageUpgrade);
         TryUpgrade(stats => stats.TryUpgradeCritical());
     }
 
     private void UpgradePermanentAttackPower()
     {
+        PlayScalePulse(btnRebootAttackPowerUpgrade);
         TryUpgrade(stats => stats.TryUpgradePermanentAttack());
     }
 
     private void UpgradePermanentAttackSpeed()
     {
+        PlayScalePulse(btnRebootAttackSpeedUpgrade);
         TryUpgrade(stats => stats.TryUpgradePermanentAttackSpeed());
     }
 
     private void UpgradePermanentGoldIncome()
     {
+        PlayScalePulse(btnRebootGoldGainUpgrade);
         TryUpgrade(stats => stats.TryUpgradePermanentGoldIncome());
     }
 
     private void UpgradePermanentCritical()
     {
+        PlayScalePulse(btnRebootCriticalUpgrade);
         TryUpgrade(stats => stats.TryUpgradePermanentCritical());
+    }
+
+    private void PlaySummonButtonPulse()
+    {
+        PlayScalePulse(btnSummon);
     }
 
      
@@ -412,20 +448,82 @@ public class UICanvas : MonoBehaviour
         ShowNotice("재화가 부족합니다");
     }
 
-    private void RefreshGold()
+    private void RefreshGold(int delta = 0)
     {
         SetText(txtGold, CurrencyManager.Instance != null ? CurrencyManager.Instance.Gold.ToString() : "0");
+        if (delta > 0)
+            PlayCurrencyGainEffect(txtGold);
+        else if (delta < 0 && txtGold != null)
+            PopupMessagePool.Instance?.Show(delta.ToString(), Color.white, UiToWorldPosition(txtGold), 0f, false, false);
     }
 
-    private void RefreshDiamond()
+    private void RefreshDiamond(int delta = 0)
     {
         SetText(txtDiamond, CurrencyManager.Instance != null ? CurrencyManager.Instance.Diamond.ToString() : "0");
+        if (delta > 0)
+            PlayCurrencyGainEffect(txtDiamond);
+        else if (delta < 0 && txtDiamond != null)
+            PopupMessagePool.Instance?.Show(delta.ToString(), Color.white, UiToWorldPosition(txtDiamond), 0f, false, false);
     }
 
-    private void RefreshRebootPoint()
+    private void RefreshRebootPoint(int delta = 0)
     {
         SetText(txtRebootPoint, CurrencyManager.Instance != null ? CurrencyManager.Instance.RebootPoint.ToString() : "0");
-        RefreshUpgradeButtons();
+        if (delta > 0)
+            PlayCurrencyGainEffect(txtRebootPoint);
+        else if (delta < 0 && txtRebootPoint != null)
+            PopupMessagePool.Instance?.Show(delta.ToString(), Color.white, UiToWorldPosition(txtRebootPoint), 0f, false, false);
+    }
+
+    private void PlayCurrencyGainEffect(TMP_Text text)
+    {
+        if (text == null)
+            return;
+
+        PlayScalePulse(text.transform, CurrencyGainScale, CurrencyGainDuration, CurrencyGainCycles);
+    }
+
+    private void PlayScalePulse(Button button)
+    {
+        if (button == null)
+            return;
+
+        PlayScalePulse(button.transform, ButtonPulseScale, ButtonPulseDuration, 1);
+    }
+
+    private void PlayScalePulse(Transform target, float scaleAmount, float duration, int cycles)
+    {
+        if (target == null)
+            return;
+
+        if (!_currencyTextBaseScales.TryGetValue(target, out Vector3 baseScale))
+        {
+            baseScale = target.localScale;
+            _currencyTextBaseScales.Add(target, baseScale);
+        }
+
+        target.DOKill();
+        target.localScale = baseScale;
+        Vector3 stretched = baseScale;
+        stretched.y += scaleAmount;
+        target.DOScale(stretched, duration)
+            .SetLoops(cycles * 2, LoopType.Yoyo)
+            .SetEase(Ease.OutQuad)
+            .SetLink(target.gameObject, LinkBehaviour.KillOnDisable);
+    }
+
+    private const float CurrencyPopupClearance = 0.2f;
+
+    private static Vector3 UiToWorldPosition(TMP_Text uiText)
+    {
+        Camera camera = Camera.main;
+        Vector3[] corners = new Vector3[4];
+        uiText.rectTransform.GetWorldCorners(corners);
+        Vector3 screen = (corners[0] + corners[3]) * 0.5f;
+        screen.z = -camera.transform.position.z;
+        Vector3 world = camera.ScreenToWorldPoint(screen);
+        world.y -= CurrencyPopupClearance;
+        return world;
     }
 
     private void RefreshStage(int stage, StageState state)
@@ -605,6 +703,34 @@ public class UICanvas : MonoBehaviour
         SetText(txtRebootGoldGainChange, PercentStep(stats.PermanentGoldIncomeLevel * 150, (stats.PermanentGoldIncomeLevel + 1) * 150));
         SetText(txtRebootCriticalCost, stats.GetPermanentCriticalCost().ToString());
         SetText(txtRebootCriticalChange, PercentStep(50 + stats.PermanentCriticalLevel * 5, 50 + (stats.PermanentCriticalLevel + 1) * 5));
+        RefreshGoldUpgradeButtons();
+        RefreshRebootUpgradeButtons();
+    }
+
+    private void RefreshGoldUpgradeButtons(int delta = 0)
+    {
+        PlayerStatManager stats = PlayerStatManager.Instance;
+        int gold = CurrencyManager.Instance != null ? CurrencyManager.Instance.Gold : 0;
+        SetInteractable(btnAttackPowerUpgrade, stats != null && gold >= stats.GetAttackUpgradeCost());
+        SetInteractable(btnAttackSpeedUpgrade, stats != null && gold >= stats.GetAttackSpeedUpgradeCost());
+        SetInteractable(btnGoldGainUpgrade, stats != null && gold >= stats.GetGoldIncomeUpgradeCost());
+        SetInteractable(btnCriticalDamageUpgrade, stats != null && gold >= stats.GetCriticalUpgradeCost());
+    }
+
+    private void RefreshSummonButton(int delta = 0)
+    {
+        int diamond = CurrencyManager.Instance != null ? CurrencyManager.Instance.Diamond : 0;
+        SetInteractable(btnSummon, diamond >= TowerSummonManager.SummonDiamondCost);
+    }
+
+    private void RefreshRebootUpgradeButtons(int delta = 0)
+    {
+        PlayerStatManager stats = PlayerStatManager.Instance;
+        int rebootPoint = CurrencyManager.Instance != null ? CurrencyManager.Instance.RebootPoint : 0;
+        SetInteractable(btnRebootAttackPowerUpgrade, stats != null && rebootPoint >= stats.GetPermanentAttackCost());
+        SetInteractable(btnRebootAttackSpeedUpgrade, stats != null && rebootPoint >= stats.GetPermanentAttackSpeedCost());
+        SetInteractable(btnRebootGoldGainUpgrade, stats != null && rebootPoint >= stats.GetPermanentGoldIncomeCost());
+        SetInteractable(btnRebootCriticalUpgrade, stats != null && rebootPoint >= stats.GetPermanentCriticalCost());
     }
 
      
@@ -667,5 +793,11 @@ public class UICanvas : MonoBehaviour
     {
         if (button != null)
             button.gameObject.SetActive(active);
+    }
+
+    private static void SetInteractable(Button button, bool interactable)
+    {
+        if (button != null)
+            button.interactable = interactable;
     }
 }

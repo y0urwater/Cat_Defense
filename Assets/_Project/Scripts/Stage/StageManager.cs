@@ -18,6 +18,7 @@ public class StageManager : MonoBehaviour
     public event Action<float> OnBossTimerChanged;
     public event Action<int> OnWaveCountdown;
     public event Action<string> OnStageNotice;
+    public event Action<string> OnBossAppeared;
 
     private enum StageResult
     {
@@ -139,13 +140,6 @@ public class StageManager : MonoBehaviour
     {
         while (!token.IsCancellationRequested)
         {
-             
-             
-             
-             
-             
-             
-
             if (_pendingResult == StageResult.None && _currentState == StageState.NormalWave)
             {
                 if (_waveStartCountdown <= 0f)
@@ -154,7 +148,12 @@ public class StageManager : MonoBehaviour
                     if (_pendingResult != StageResult.None)
                         continue;
 
-                    _spawnedCount++;
+                    _spawnedCount++; // _spawnedCount = totalSpawnsForBoss-2 일때 1초동안 보스 등장 텍스트 출력
+                    if (_spawnedCount == totalSpawnsForBoss-2)
+                    {
+                        SoundManager.Instance.PlaySfx(SfxType.BossWarning);
+                        OnBossAppeared.Invoke("Warning!");
+                    }
                     if (_spawnedCount >= totalSpawnsForBoss) StartBossFight();
                 }
             }
@@ -170,17 +169,13 @@ public class StageManager : MonoBehaviour
     }
 
     private void HandleEnemyCountChanged(int count)
-    {
-         
-         
+    {        
         if (_currentState == StageState.NormalWave && count > maxEnemyLimit)
             BeginStageResult(StageResult.Fail);
     }
 
     private void StartBossFight()
     {
-         
-         
         _currentState = StageState.BossFight;
         _bossRemainingTime = bossTimeLimit;
         OnStageStateChanged?.Invoke(_currentStage, _currentState);
@@ -213,8 +208,6 @@ public class StageManager : MonoBehaviour
 
     private void UpdateBossTimer()
     {
-         
-         
         if (_currentState == StageState.BossFight)
         {
             _bossRemainingTime -= Time.deltaTime;
@@ -233,13 +226,20 @@ public class StageManager : MonoBehaviour
         _pendingResult = result;
         _resultDelay = ResultDelaySeconds;
         _currentState = StageState.Result;
-        if (result == StageResult.Fail)
+        if (result == StageResult.Fail) // 여기에 실패사운드 넣기
+        {
+            SoundManager.Instance.PlaySfx(SfxType.StageFail);
             ClearFieldEnemies();
+        }            
         OnStageStateChanged?.Invoke(_currentStage, _currentState);
-        OnStageNotice?.Invoke(result == StageResult.Clear ? "스테이지 클리어" : "스테이지 실패");
+        OnStageNotice?.Invoke(result == StageResult.Clear ? "Stage Clear!" : "Fail..");
 
-        if (result == StageResult.Clear)
+        if (result == StageResult.Clear) // 여기에 클리어 사운드 넣기
+        {
+            SoundManager.Instance.PlaySfx(SfxType.StageClear);
             GameDataManager.Instance?.GrantStageClearDiamond(_currentStage);
+        }
+            
     }
 
     private void UpdateStageResult()
@@ -279,9 +279,6 @@ public class StageManager : MonoBehaviour
 
     private void HandleBossDied(Enemy boss)
     {
-         
-         
-         
         boss.OnDied -= HandleBossDied;
         _currentBoss = null;
         waveSpawner.ClearAllEnemies();
@@ -299,9 +296,7 @@ public class StageManager : MonoBehaviour
     }
 
     public void RetryWaveFromFarming()
-    {
-         
-         
+    {        
         if (_currentState == StageState.Farming)
         {
             waveSpawner.ClearAllEnemies();

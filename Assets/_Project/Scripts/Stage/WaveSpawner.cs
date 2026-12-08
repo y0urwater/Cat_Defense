@@ -19,13 +19,6 @@ public class WaveSpawner : MonoBehaviour
 
     private void Awake()
     {
-         
-         
-         
-         
-         
-         
-
         _enemyPool = new ObjectPool<Enemy>(
             createFunc: () =>
             {
@@ -46,10 +39,6 @@ public class WaveSpawner : MonoBehaviour
 
     public Enemy SpawnEnemy(EnemySpawnSpec spec)
     {
-         
-         
-         
-
         Enemy enemy = _enemyPool.Get();
         enemy.transform.position = trackPath.firstWaypoint.position;
         enemy.Initialize(trackPath, spec);
@@ -60,8 +49,7 @@ public class WaveSpawner : MonoBehaviour
     }
 
     private void HandleEnemyDied(Enemy enemy)
-    {
-         
+    {         
         enemy.OnDied -= HandleEnemyDied;
         _activeEnemies.Remove(enemy);
         _enemyPool.Release(enemy);

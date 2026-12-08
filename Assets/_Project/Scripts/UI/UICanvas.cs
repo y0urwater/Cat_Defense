@@ -78,7 +78,7 @@ public class UICanvas : MonoBehaviour
     [SerializeField] private TMP_Text txtRebootCriticalChange;
 
     private const float LoadingFadeSeconds = 0.2f;
-    private const float NoticeSeconds = 2f;
+    private const float NoticeSeconds = 1f;
     private const int RebootUnlockStage = 5;
     private const float CurrencyGainScale = 0.2f;
     private const float CurrencyGainDuration = 0.12f;
@@ -142,6 +142,7 @@ public class UICanvas : MonoBehaviour
             StageManager.Instance.OnBossTimerChanged += RefreshBossTime;
             StageManager.Instance.OnWaveCountdown += RefreshWaveCountdown;
             StageManager.Instance.OnStageNotice += ShowStageNotice;
+            StageManager.Instance.OnBossAppeared += ShowStageNotice;
         }
 
         if (_waveSpawner != null)
@@ -229,6 +230,7 @@ public class UICanvas : MonoBehaviour
             StageManager.Instance.OnBossTimerChanged -= RefreshBossTime;
             StageManager.Instance.OnWaveCountdown -= RefreshWaveCountdown;
             StageManager.Instance.OnStageNotice -= ShowStageNotice;
+            StageManager.Instance.OnBossAppeared -= ShowStageNotice;
         }
 
         if (_waveSpawner != null)
@@ -444,8 +446,6 @@ public class UICanvas : MonoBehaviour
         PlayerStatManager stats = PlayerStatManager.Instance;
         if (stats == null || upgrade(stats))
             return;
-
-        ShowNotice("재화가 부족합니다");
     }
 
     private void RefreshGold(int delta = 0)
@@ -657,7 +657,7 @@ public class UICanvas : MonoBehaviour
     {
         if (seconds > 0)
         {
-            SetText(txtEnemyCount, seconds.ToString());
+            ShowStageNotice(seconds.ToString());
             return;
         }
 

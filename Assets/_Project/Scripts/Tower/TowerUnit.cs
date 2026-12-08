@@ -14,6 +14,7 @@ public class TowerUnit : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Transform spawnProjectileTransform;
 
     private TowerDataDto _data;
     private float _attackCooldown;
@@ -81,6 +82,13 @@ public class TowerUnit : MonoBehaviour
     {
         if (spriteRenderer != null)
             spriteRenderer.flipX = flipX;
+
+        if (spawnProjectileTransform != null)
+        {
+            Vector3 pos = spawnProjectileTransform.localPosition;
+            pos.x = flipX ? -Mathf.Abs(pos.x) : Mathf.Abs(pos.x);
+            spawnProjectileTransform.localPosition = pos;
+        }
     }
 
     private void Update()
@@ -115,7 +123,7 @@ public class TowerUnit : MonoBehaviour
         spec.IsCritical = isCritical;
 
         PlayFireEffect();
-        _projectilePool.SpawnProjectile(spec, transform.position);
+        _projectilePool.SpawnProjectile(spec, spawnProjectileTransform.position);
     }
 
      
